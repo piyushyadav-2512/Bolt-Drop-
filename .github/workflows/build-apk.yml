@@ -11,7 +11,7 @@ jobs:
         with: { distribution: temurin, java-version: 17 }
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: '8.11.1' }
-      - run: unzip -o boltdrop.zip -d game
+      - run: unzip -o *.zip -d game
       - run: gradle -p game assembleDebug
       - run: cp game/app/build/outputs/apk/debug/app-debug.apk BoltDrop.apk
       - run: gh release create "v${{ github.run_number }}" BoltDrop.apk --title "Bolt Drop APK" --notes "Test build"
